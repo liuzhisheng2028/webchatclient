@@ -253,6 +253,7 @@ export default {
 				avatar: this.upperData.avatar,
 				openid: this.upperData.openid,
 				kefu_id: this.upperData.kefu_id || 0,
+				acc_type: this.upperData.acc_type || 0,
 				toUserId: getLoc('to_user_id') || 0,
 				type: this.upperData.deviceType == 'Mobile' ? '3' : '0'
 			}
