@@ -53,6 +53,9 @@ export default {
 			unReadMesage: 0, // 未读消息数
 			advertisement: '', // 广告
 			showLoading: false,
+			showImg: false,
+			
+			imgUrl: '',
 		}
 	},
 	computed: {
@@ -477,7 +480,9 @@ export default {
 			// 添加请求头
 			serviceUpload(param).then(res => {
 				if (res.status == 200) {
-					this.sendMsg(res.data.url, 3);
+					this.showImg = true;
+					this.imgUrl = res.data.url;
+					// this.sendMsg(res.data.url, 3);
 					parent.postMessage({
 						type: 'sendImage',
 						data: {
@@ -523,7 +528,7 @@ export default {
 		},
 		// type: 1 普通文本 2 图片
 		sendMsg(msn, type, id) {
-			this.showLoading = true;
+
 			if (!this.chatStatus) {
 				return this.$Message.error('正在连接中');
 			}
@@ -534,7 +539,7 @@ export default {
 			chat.msn_trans = [];
 			if (type == 1) {
 
-				
+				this.showLoading = true;
 				trans(chat).then(res => {
 					chat.msn_trans = res.data.msn_trans;
 					sendMessageMobile(chat).then(res => {
@@ -556,6 +561,8 @@ export default {
 						this.pushMessageToList(res.data.autoReplyData);
 					}
 					this.goPageBottom();
+					this.showImg = false;
+					this.imgUrl = '';
 				}).catch(() => {})
 			}
 
@@ -684,13 +691,25 @@ export default {
 				formData.append('file', file);
 				serviceUpload(formData).then(res => {
 					if (res.status == 200) {
-						this.sendMsg(res.data.url, 3);
+						this.showImg = true;
+						this.imgUrl = res.data.url;
+						// this.sendMsg(res.data.url, 3);
 					}
 				}).catch(rej => {
 					this.$Message.error(rej.msg);
 				})
 			})
 		},
+		
+		confirmImgSend() {
+			this.sendMsg(this.imgUrl, 3);
+		},
+		
+		closeImgPop() {
+			this.showImg = false;
+			this.imgUrl = '';
+		},
+		
 
 		// 使用 window.opener 更改session
 		setSession(name, value) {

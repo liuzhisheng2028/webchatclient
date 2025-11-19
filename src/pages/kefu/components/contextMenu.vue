@@ -13,6 +13,9 @@
 </template>
 
 <script>
+import {
+  softdeleteRecord
+} from '@/api/kefu'
 export default {
   name: 'ContextMenu',
   props: {
@@ -47,7 +50,11 @@ export default {
     },
     deleteMsg(item) {
       console.log(item)
-
+      softdeleteRecord({
+        id: item.id
+      }).then(res => {
+        console.log(res)
+      })
       console.log('删除操作')
     }
 

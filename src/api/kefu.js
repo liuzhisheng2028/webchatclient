@@ -774,8 +774,8 @@ export function netWorkPing(type = false) {
  */
 export function softdeleteRecord(data) {
     return request({
-        url: 'service/softdeleteRecord',
-        method: 'post',
+        url: 'service/softdeleteRecord/'+data.id,
+        method: 'get',
         kefu: true,
         data
     });

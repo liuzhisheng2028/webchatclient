@@ -125,6 +125,21 @@
 			</div>
 		</Spin>
 	</div>
+	
+	<div class="warpper" v-if="showImg">
+		<div class="img-box">
+			<img :src="imgUrl" alt="" />
+			<div class="btn-box">
+				<div class="btn" @click="closeImgPop">
+					Cancel
+				</div>
+				<div class="btn confirm" @click="confirmImgSend">
+					Send
+				</div>
+			</div>
+		</div>
+	</div>
+	
   </div>
 </template>
 <script>
@@ -242,6 +257,46 @@ export default {
 }
 </script>
 <style lang="less" scoped>
+	
+	.img-box{
+		width: 300px;
+		background-color: #fff;
+		border-radius: 5px;
+		padding: 10px;
+		img{
+			width: 100%;
+		}
+		.btn-box{
+			display: flex;
+			margin-top: 15px;
+			justify-content: end;
+			.btn{
+				margin: 0 10px;
+				text-align: center;
+				width: 60px;
+				padding: 2px 0;
+				border: 1px solid #000;
+				border-radius: 2px;
+				cursor: pointer;
+			}
+			.confirm{
+				background-color: #007aff;
+				border: 1px solid #007aff;
+				color: #fff;
+			}
+		}
+	}
+	.warpper{
+		height: 100%;
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: rgba(0, 0, 0, 0.4);
+		position: fixed;
+		z-index: 999999;
+	}
+	
 	
 	/deep/.ivu-spin-main{
 		width: 50px;
